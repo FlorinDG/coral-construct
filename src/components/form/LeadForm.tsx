@@ -31,7 +31,7 @@ export function LeadForm() {
         <div className="lf-done-mark" aria-hidden>
           ✓
         </div>
-        <h3 className="lf-title">{m.doneTitle}</h3>
+        <h2 className="lf-title">{m.doneTitle}</h2>
         <p className="lf-lead">{replyPromise || m.doneLead}</p>
       </div>
     );
@@ -62,9 +62,9 @@ export function LeadForm() {
       </div>
 
       <div className="lf-step" key={step.id}>
-        <h3 className="lf-title" ref={head} tabIndex={-1}>
+        <h2 className="lf-title" ref={head} tabIndex={-1}>
           {step.title}
-        </h3>
+        </h2>
         {step.lead && <p className="lf-lead">{step.lead}</p>}
 
         {qs.map((q) => (

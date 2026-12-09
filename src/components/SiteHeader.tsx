@@ -49,7 +49,7 @@ export function SiteHeader({
       )}
 
       {tel && BUSINESS.phone && (
-        <a className="topbar-phone" href={tel}>
+        <a className="topbar-phone" href={tel} aria-label={BUSINESS.phone}>
           <PhoneIcon />
           <span>
             {(BUSINESS.openingHours || BUSINESS.hours) && (
@@ -62,7 +62,7 @@ export function SiteHeader({
         </a>
       )}
 
-      <Link className="lang-switch" href={switchHref} hrefLang={otherLocale(locale) === "nl" ? "nl-BE" : "fr-BE"} aria-label={m.otherLocaleAria}>
+      <Link className="lang-switch" href={switchHref} hrefLang={otherLocale(locale) === "nl" ? "nl-BE" : "fr-BE"} aria-label={`${m.otherLocaleLabel} — ${m.otherLocaleAria}`}>
         {m.otherLocaleLabel}
       </Link>
 
