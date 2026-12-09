@@ -1,3 +1,4 @@
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { BUSINESS } from "@/content/business";
@@ -23,6 +24,7 @@ export default function NlLayout({ children }: { children: React.ReactNode }) {
       <body>
         <JsonLd data={localBusinessSchema()} />
         {children}
+        <SpeedInsights />
       </body>
     </html>
   );

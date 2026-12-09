@@ -1,15 +1,24 @@
 import { BUSINESS, formatAddress, hasAddress } from "@/content/business";
 import { getMessages } from "@/content/messages";
-import type { Locale } from "@/content/routes";
+import { routePath, type Locale } from "@/content/routes";
+import { breadcrumbSchema } from "@/lib/schema";
+import { JsonLd } from "../JsonLd";
 import { SubpageShell } from "../SubpageShell";
 
 export function PrivacyPageView({ locale, className = "" }: { locale: Locale; className?: string }) {
   const m = getMessages(locale);
   const p = m.privacyPage;
   const addr = hasAddress() ? formatAddress() : "";
+  const homeLabel = locale === "nl" ? "Home" : "Accueil";
 
   return (
     <SubpageShell locale={locale} pageKey="privacy" className={className}>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: homeLabel, path: routePath("home", locale) },
+          { name: p.h1, path: routePath("privacy", locale) },
+        ])}
+      />
       <section className="subpage-sec">
         <header className="sec-head">
           <p className="eyebrow">{p.eyebrow}</p>

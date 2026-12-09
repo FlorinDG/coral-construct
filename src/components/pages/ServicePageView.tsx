@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BUSINESS, phoneHref } from "@/content/business";
 import { getMessages } from "@/content/messages";
 import { routePath, type Locale, type ServiceKey } from "@/content/routes";
-import { faqSchema, serviceSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import { Arrow, PhoneIcon } from "../Icons";
 import { JsonLd } from "../JsonLd";
 import { SubpageShell } from "../SubpageShell";
@@ -19,11 +19,19 @@ export function ServicePageView({
   const m = getMessages(locale);
   const content = m.services[serviceKey];
   const path = routePath(serviceKey, locale);
+  const homePath = routePath("home", locale);
+  const homeLabel = locale === "nl" ? "Home" : "Accueil";
   const tel = phoneHref();
 
   return (
     <SubpageShell locale={locale} pageKey={serviceKey} className={className}>
       <JsonLd data={serviceSchema(content.h1, content.seo.description, path)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: homeLabel, path: homePath },
+          { name: content.h1, path },
+        ])}
+      />
       <JsonLd data={faqSchema(content.faqs)} />
 
       <section className="subpage-sec">

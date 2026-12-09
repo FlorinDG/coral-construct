@@ -56,12 +56,19 @@ export const BUSINESS = {
   minimumJob: "",
   copyrightYear: 2026,
   /** Canonical host for metadata, sitemap, robots and JSON-LD. */
-  siteUrl: "https://coral-atelier.be",
+  siteUrl: "https://www.coral-atelier.be",
   /**
    * Master search-engine indexing switch.
    * Keep false until Florin approves going public (noindex + Disallow: / + empty sitemap).
    */
   indexable: false,
+} as const;
+
+/** Service-area centre (1785 Merchtem) and radius for JSON-LD GeoCircle. */
+export const BUSINESS_GEO = {
+  latitude: 50.9597,
+  longitude: 4.2347,
+  radiusMeters: 20_000,
 } as const;
 
 /** The reply promise in the page's language, or "" when hours or the promise are not set. */
