@@ -61,6 +61,15 @@ noindex stays ON (`indexable: false`); this row prepares everything so that flip
    Google Business Profile (service-area, no street), Search Console + Bing for www.coral-atelier.be with the sitemap,
    then `indexable: true`.
 
+## Row SITE-SEO-2 · Speed trim before indexing (Central review of SITE-SEO-1, 09/12/2026)
+Audit of the 18 built pages: titles, descriptions, canonical, hreflang, one h1, JSON-LD, alt texts, internal links all clean.
+1. **One language per page in the browser:** `OnePager.tsx` and `ContactPageView.tsx` are client components that call
+   `getMessages(locale)` and so ship both `nl.ts` and `fr.ts`. The server page passes only the strings that page needs
+   (props); no client component imports the messages module — census test.
+2. **Lenis loads after first paint** (dynamic import in an effect; reduced motion = never loaded).
+3. **Home titles ≤ 60 chars** (NL is 62, FR 60): shorten without losing "Merchtem" and the brand.
+4. Report the client JS per route before / after (from the build output). `npm run lint` + `npm run build` green, one commit.
+
 ## Later (not now)
 Gallery with real before/after photos; price-per-m² pages with Florin's real numbers; project pages per town; domain
 remove noindex + Search Console (last step, after SITE-SEO-1). The domain is live since 09/12/2026 (www.coral-atelier.be).
