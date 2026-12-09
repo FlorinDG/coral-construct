@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { BUSINESS, type OpeningHours } from "@/content/business";
-import type { Messages } from "@/content/messages";
+import type { Messages } from "@/content/messages/types";
 
 type Status = { open: boolean; text: string };
 

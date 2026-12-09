@@ -1,35 +1,77 @@
 "use client";
 
-import { ReactLenis, useLenis } from "lenis/react";
-import { useEffect, useState } from "react";
+import type Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import { createContext, useContext, useEffect, useRef } from "react";
 
-/** Lenis on the page root; skipped entirely for prefers-reduced-motion. */
-export function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const [reduced, setReduced] = useState(false);
+const LenisRefContext = createContext<React.RefObject<Lenis | null> | null>(null);
+
+/**
+ * Loads Lenis dynamically after first paint; never loaded when
+ * `prefers-reduced-motion: reduce` is active.
+ */
+export function SmoothScroll({
+  children,
+  reveal = false,
+}: {
+  children: React.ReactNode;
+  reveal?: boolean;
+}) {
+  const lenisRef = useRef<Lenis | null>(null);
+
+  useSectionReveal(reveal);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduced(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    let cancelled = false;
+    let rafId = 0;
+
+    async function startLenis() {
+      if (cancelled || mq.matches || lenisRef.current) return;
+      const { default: LenisCtor } = await import("lenis");
+      if (cancelled || mq.matches) return;
+      lenisRef.current = new LenisCtor({
+        autoRaf: true,
+        lerp: 0.09,
+        anchors: { offset: 0 },
+      });
+    }
+
+    function onChange() {
+      if (mq.matches) {
+        lenisRef.current?.destroy();
+        lenisRef.current = null;
+      } else {
+        void startLenis();
+      }
+    }
+
+    if (!mq.matches) {
+      rafId = requestAnimationFrame(() => {
+        void startLenis();
+      });
+    }
+
+    mq.addEventListener("change", onChange);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+      mq.removeEventListener("change", onChange);
+      lenisRef.current?.destroy();
+      lenisRef.current = null;
+    };
   }, []);
 
-  if (reduced) return <>{children}</>;
-  return (
-    <ReactLenis root options={{ lerp: 0.09, anchors: { offset: 0 } }}>
-      {children}
-    </ReactLenis>
-  );
+  return <LenisRefContext.Provider value={lenisRef}>{children}</LenisRefContext.Provider>;
 }
 
 /**
  * Marks each [data-section] with `is-in` when it enters the viewport, which
  * the variant stylesheets use to play the section's entrance.
  */
-export function useSectionReveal() {
+export function useSectionReveal(enabled = true) {
   useEffect(() => {
+    if (!enabled) return;
     const els = document.querySelectorAll<HTMLElement>("[data-section]");
     const io = new IntersectionObserver(
       (entries) => {
@@ -41,14 +83,14 @@ export function useSectionReveal() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [enabled]);
 }
 
 /** Smooth-scroll to a selector through Lenis, falling back to native smooth scroll. */
 export function useScrollTo() {
-  const lenis = useLenis();
+  const lenisRef = useContext(LenisRefContext);
   return (target: string) => {
-    if (lenis) lenis.scrollTo(target, { offset: 0 });
+    if (lenisRef?.current) lenisRef.current.scrollTo(target, { offset: 0 });
     else document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
   };
 }

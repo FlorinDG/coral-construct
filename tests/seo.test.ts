@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { describe, it } from "node:test";
 import { BUSINESS, BUSINESS_GEO } from "@/content/business";
 import { getMessages } from "@/content/messages";
@@ -111,9 +113,54 @@ describe("SITE-SEO-1", () => {
     for (const locale of LOCALES) {
       const m = getMessages(locale);
       assert.ok(m.home.seo.title.includes(BUSINESS.name));
+      assert.ok(m.home.seo.title.includes("Merchtem"));
       for (const key of SERVICE_KEYS) {
         assert.ok(m.services[key].seo.title.includes(BUSINESS.name));
       }
+    }
+  });
+});
+
+function walkSourceFiles(dir: string): string[] {
+  const out: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkSourceFiles(full));
+    else if (entry.name.endsWith(".ts") || entry.name.endsWith(".tsx")) out.push(full);
+  }
+  return out;
+}
+
+describe("SITE-SEO-2", () => {
+  it("no client component imports the messages module, form/flow, or static lenis", () => {
+    const srcDir = path.resolve(process.cwd(), "src");
+    const files = walkSourceFiles(srcDir);
+    const clientFiles = files.filter((file) => {
+      const head = fs.readFileSync(file, "utf8").trimStart();
+      return head.startsWith('"use client"') || head.startsWith("'use client'");
+    });
+
+    assert.ok(clientFiles.length > 0, "Expected at least one client component");
+
+    for (const file of clientFiles) {
+      const rel = path.relative(process.cwd(), file);
+      const code = fs.readFileSync(file, "utf8");
+
+      assert.doesNotMatch(
+        code,
+        /from\s+["']@\/content\/messages(?:\/(?:index|nl|fr))?["']/,
+        `${rel} must not import @/content/messages`,
+      );
+      assert.doesNotMatch(
+        code,
+        /from\s+["']@\/lib\/form\/flow["']/,
+        `${rel} must not import @/lib/form/flow`,
+      );
+      assert.doesNotMatch(
+        code,
+        /^\s*import\s+(?!type\b).*from\s+["']lenis(?:\/react)?["']/m,
+        `${rel} must not statically import lenis`,
+      );
     }
   });
 });

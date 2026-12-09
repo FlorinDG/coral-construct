@@ -1,12 +1,10 @@
 "use client";
 
-import { getMessages } from "@/content/messages";
 import { summarize } from "@/lib/form/engine";
 import { useLeadForm } from "./LeadFormProvider";
 
 export function LeadSummary() {
-  const { locale, flow, answers, steps, index, status, goTo } = useLeadForm();
-  const m = getMessages(locale).form;
+  const { form: m, flow, answers, steps, index, status, goTo } = useLeadForm();
   const rows = summarize(flow, answers);
   const reachable = new Set(steps.slice(0, index + 1).map((s) => s.id));
   const progress = Math.round(((status === "sent" ? steps.length : index) / steps.length) * 100);

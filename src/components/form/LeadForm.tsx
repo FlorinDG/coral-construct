@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { replyPromiseText } from "@/content/business";
-import { getMessages, type Messages } from "@/content/messages";
+import type { Messages } from "@/content/messages/types";
 import { visibleQuestions } from "@/lib/form/engine";
 import type { Question, Value } from "@/lib/form/types";
 import { useLeadForm } from "./LeadFormProvider";
@@ -14,8 +13,7 @@ function resolveError(code: string | undefined, errors: Messages["form"]["errors
 }
 
 export function LeadForm() {
-  const { locale, answers, errors, steps, step, index, status, set, next, back } = useLeadForm();
-  const m = getMessages(locale).form;
+  const { form: m, replyPromise, answers, errors, steps, step, index, status, set, next, back } = useLeadForm();
   const head = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
 
@@ -34,7 +32,7 @@ export function LeadForm() {
           ✓
         </div>
         <h3 className="lf-title">{m.doneTitle}</h3>
-        <p className="lf-lead">{replyPromiseText(getMessages(locale).replyPromise) || m.doneLead}</p>
+        <p className="lf-lead">{replyPromise || m.doneLead}</p>
       </div>
     );
   }

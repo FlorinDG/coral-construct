@@ -1,16 +1,16 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
-import type { Locale } from "@/content/routes";
+import type { Messages } from "@/content/messages/types";
 import { autoAdvances, prune, validateAll, validateStep, visibleSteps } from "@/lib/form/engine";
-import { getFlow } from "@/lib/form/flow";
 import type { Answers, Errors, Step, Value } from "@/lib/form/types";
 
 type Status = "editing" | "sending" | "sent" | "error";
 
 type Ctx = {
-  locale: Locale;
   flow: Step[];
+  form: Messages["form"];
+  replyPromise: string;
   answers: Answers;
   errors: Errors;
   steps: Step[];
@@ -38,13 +38,16 @@ export function useLeadForm() {
 export function LeadFormProvider({
   children,
   source,
-  locale = "nl",
+  flow,
+  form,
+  replyPromise = "",
 }: {
   children: React.ReactNode;
   source: string;
-  locale?: Locale;
+  flow: Step[];
+  form: Messages["form"];
+  replyPromise?: string;
 }) {
-  const flow = useMemo(() => getFlow(locale), [locale]);
   const [answers, setAnswers] = useState<Answers>({});
   const [errors, setErrors] = useState<Errors>({});
   const [cursor, setCursor] = useState(flow[0].id);
@@ -131,7 +134,7 @@ export function LeadFormProvider({
 
   return (
     <LeadFormContext.Provider
-      value={{ locale, flow, answers, errors, steps, step, index, status, set, next, back, submit, start, goTo }}
+      value={{ flow, form, replyPromise, answers, errors, steps, step, index, status, set, next, back, submit, start, goTo }}
     >
       {children}
     </LeadFormContext.Provider>

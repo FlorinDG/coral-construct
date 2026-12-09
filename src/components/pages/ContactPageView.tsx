@@ -1,7 +1,7 @@
-"use client";
-
+import { replyPromiseText } from "@/content/business";
 import { getMessages } from "@/content/messages";
 import { routePath, type Locale } from "@/content/routes";
+import { getFlow } from "@/lib/form/flow";
 import { breadcrumbSchema } from "@/lib/schema";
 import { ContactCard } from "../ContactCard";
 import { JsonLd } from "../JsonLd";
@@ -15,7 +15,12 @@ export function ContactPageView({ locale, className = "" }: { locale: Locale; cl
   const homeLabel = locale === "nl" ? "Home" : "Accueil";
 
   return (
-    <LeadFormProvider source={`contact-${locale}`} locale={locale}>
+    <LeadFormProvider
+      source={`contact-${locale}`}
+      flow={getFlow(locale)}
+      form={m.form}
+      replyPromise={replyPromiseText(m.replyPromise)}
+    >
       <SubpageShell locale={locale} pageKey="contact" className={className}>
         <JsonLd
           data={breadcrumbSchema([

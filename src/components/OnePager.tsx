@@ -1,25 +1,32 @@
-"use client";
-
 import { BUSINESS, SWATCHES, emailHref, phoneHref, replyPromiseText } from "@/content/business";
 import { getMessages, type Messages } from "@/content/messages";
 import type { Locale } from "@/content/routes";
+import { getFlow } from "@/lib/form/flow";
 import { BeforeAfter } from "./BeforeAfter";
 import { ContactCard } from "./ContactCard";
 import { Footer } from "./Footer";
+import { HeroQuickStart } from "./HeroQuickStart";
 import { Arrow, Brush, Check, PhoneIcon } from "./Icons";
 import { MobileDock } from "./MobileDock";
 import { Services } from "./Services";
 import { SiteHeader } from "./SiteHeader";
-import { SmoothScroll, useScrollTo, useSectionReveal } from "./SmoothScroll";
+import { SmoothScroll } from "./SmoothScroll";
 import { LeadForm } from "./form/LeadForm";
-import { LeadFormProvider, useLeadForm } from "./form/LeadFormProvider";
+import { LeadFormProvider } from "./form/LeadFormProvider";
 import { LeadSummary } from "./form/LeadSummary";
 
 export function OnePager({ locale, className = "" }: { locale: Locale; className?: string }) {
+  const m = getMessages(locale);
+
   return (
-    <SmoothScroll>
-      <LeadFormProvider source={`neu-${locale}`} locale={locale}>
-        <Page locale={locale} className={className} />
+    <SmoothScroll reveal>
+      <LeadFormProvider
+        source={`neu-${locale}`}
+        flow={getFlow(locale)}
+        form={m.form}
+        replyPromise={replyPromiseText(m.replyPromise)}
+      >
+        <Page locale={locale} m={m} className={className} />
       </LeadFormProvider>
     </SmoothScroll>
   );
@@ -29,11 +36,7 @@ function d(n: number) {
   return { "--d": n } as React.CSSProperties;
 }
 
-function Page({ locale, className }: { locale: Locale; className: string }) {
-  useSectionReveal();
-  const scrollTo = useScrollTo();
-  const { start } = useLeadForm();
-  const m = getMessages(locale);
+function Page({ locale, m, className }: { locale: Locale; m: Messages; className: string }) {
 
   const tel = phoneHref();
   const mail = emailHref();
@@ -102,23 +105,7 @@ function Page({ locale, className }: { locale: Locale; className: string }) {
 
           <div className="hero-card card" data-r style={d(5)}>
             <p className="hero-card-label">{m.home.hero.quickStartLabel}</p>
-            <div className="quick">
-              {m.form.projectTypes.map((p) => (
-                <button
-                  key={p.value}
-                  type="button"
-                  className="quick-option"
-                  onClick={() => {
-                    start(p.value);
-                    scrollTo("#contact");
-                  }}
-                >
-                  <span>{p.label}</span>
-                  <small>{p.hint}</small>
-                  <Arrow />
-                </button>
-              ))}
-            </div>
+            <HeroQuickStart projectTypes={m.form.projectTypes} />
           </div>
 
           <div className="hero-foot">
