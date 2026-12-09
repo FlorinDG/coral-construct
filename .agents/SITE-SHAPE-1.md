@@ -70,6 +70,22 @@ Audit of the 18 built pages: titles, descriptions, canonical, hreflang, one h1, 
 3. **Home titles ≤ 60 chars** (NL is 62, FR 60): shorten without losing "Merchtem" and the brand.
 4. Report the client JS per route before / after (from the build output). `npm run lint` + `npm run build` green, one commit.
 
+## Row SITE-SEO-3 · Pre-index quality check (Florin 09/12/2026: "make all needed changes until index turns on")
+Measure the built site as Google will, fix what falls short; noindex stays ON.
+1. **Lighthouse mobile** (`next build && next start`, then `npx lighthouse` headless, mobile preset) on home NL + FR, one
+   service page, contact, privacy, 404. Target ≥ 90 for Performance, Accessibility, Best Practices, SEO (SEO is allowed to
+   flag only the noindex itself). Fix every finding below target in the code; scores before / after in the report.
+2. **Accessibility:** contrast of the neumorphic text and buttons (WCAG AA), form labels and error messages, focus ring
+   visible, keyboard order, language toggle and menu usable by keyboard, `alt` on every image. Text ≥ 13px.
+3. **Links and redirects:** crawl every internal link of the built site (both languages) — none 404; every redirect in
+   `next.config` / `vercel.json` lands on a 200 page in one hop; custom 404 page returns status 404.
+4. **Structured data:** each JSON-LD block parses and uses only schema.org types/properties that exist; no field without a
+   source in `business.ts` (no invented facts).
+5. **Form:** the contact form works without JS errors, shows clear success / error text in NL + FR, and the lead path is
+   unchanged (forwarding to CoralOS stays as is).
+6. No layout or copy changes beyond what a finding requires (Florin's yes needed for those — list them instead).
+   `npm run lint` + `npm run build` + tests green, one commit, report `.agents/reports/SITE-SEO-3.md`, then STOP.
+
 ## Later (not now)
 Gallery with real before/after photos; price-per-m² pages with Florin's real numbers; project pages per town; domain
 remove noindex + Search Console (last step, after SITE-SEO-1). The domain is live since 09/12/2026 (www.coral-atelier.be).
