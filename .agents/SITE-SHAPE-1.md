@@ -49,5 +49,15 @@ Console (last step).
 - **Name: Coral Atelier** everywhere (site, schema, footer, Google profile, socials). Main domain later coral-atelier.be;
   coral-construct.be will redirect to it (domain switch is Florin + Central, not this row).
 
+## Florin's data (09/12/2026) — in `src/content/business.ts` (Central, 9792e42)
+- Legal entity **Coral Construct**; brand on the site **Coral Atelier**.
+- Phone +32 472 74 10 25 · info@coral-construct.be · KBO 0802.494.559 · VAT BE 0802.494.559.
+- Based in 1785 Merchtem, works about 20 km around (service-area business; no street shown).
+- Experience: at least 25 years (shown as 25+).
+- Jobs: **small to medium** wanted; big ones welcome but optional → no minimum-job filter; the copy speaks to
+  homeowners with a room, a bathroom, a wall — not to large contractors.
+- Photos: Florin puts them in the CMS in CoralOS connected to the site (a later CoralOS-side row). Until then no photos
+  are invented or taken from stock; galleries stay hidden.
+
 ## Still open for Florin
-Legal entity named on the site; compilation §9: contacts, years, photos, region and radius, minimum job.
+WhatsApp number (same mobile?); opening hours; reply promise (one working day vs 15 minutes in working hours).
