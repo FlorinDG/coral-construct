@@ -43,6 +43,11 @@ Gallery with real before/after photos; price-per-m² pages with Florin's real nu
 switch to coral-atelier.be (Florin + Central; the CoralOS lead link is registered by domain); remove noindex + Search
 Console (last step).
 
-## Open for Florin
-Name (Coral Atelier / Coral Construct); legal entity on the site; which design stays (modern dark / soft neu);
-compilation §9: contacts, years, photos, region and radius, minimum job.
+## Florin's decisions (09/12/2026)
+- **Design: soft neumorphism stays.** The dark `/modern` page is retired: its route redirects to `/` (nothing deleted
+  from git history; its components go when nothing imports them). All new pages are built in the neu design.
+- **Name: Coral Atelier** everywhere (site, schema, footer, Google profile, socials). Main domain later coral-atelier.be;
+  coral-construct.be will redirect to it (domain switch is Florin + Central, not this row).
+
+## Still open for Florin
+Legal entity named on the site; compilation §9: contacts, years, photos, region and radius, minimum job.
