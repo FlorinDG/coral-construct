@@ -1,0 +1,48 @@
+# SITE-SHAPE-1 · Get the Coral Construct / Coral Atelier site into shape
+
+Source: Florin's compilation `coral-remodeling-pro/artifacts/scratch/Coral Construct website compilation.md`
+(09/12/2026; the 14/11 audit, the 08/12 fix order, the SEO and lead engine doc). Central wrote this spec; the second
+Coder builds on branch `coder/site` in `/Users/florin/Developer/coral-construct-coder`. Central reviews and pushes;
+nothing goes live without Florin's yes.
+
+## Rules for this repo
+- Next.js 16.4.5 — read `node_modules/next/dist/docs/` before code (AGENTS.md). Node 24, Tailwind 4, Lenis.
+- **No push, never switch branch.** One commit per row, report in `.agents/reports/<ROW>.md`, then STOP.
+- **noindex stays ON** until Florin says go (fix order step 8). Build it as one switch, default off-index.
+- **No invented facts.** No numbers, years, reviews, testimonials, prices or towns that Florin has not given. Belgian law
+  (Book VI WER) forbids fabricated testimonials. Where data is missing: a clearly named field in ONE business config,
+  rendered nowhere until filled (never "+32 000…", "example.be", "Street 1").
+- Contrast, reduced motion and the existing form engine stay as they are. No redesign: structure and content only.
+- `npm run lint` and `npm run build` green before each commit.
+
+## Row SITE-SHAPE-1A · Foundations (no input from Florin needed)
+1. **One business config** `src/content/business.ts`: name, legal entity, phone, email, WhatsApp, address or service
+   area, KBO/VAT, hours, years, reply promise, minimum job. Every page, footer, schema and the form read it. Empty field →
+   the element is hidden (not a placeholder).
+2. **Remove unprovable claims:** 250+ projects, 98% on-time, 10-year warranty, the dummy testimonial; "15 years" only from
+   the config. Clean stray `^` characters and any raw hex codes shown as text.
+3. **Languages:** Dutch at `/`, French at `/fr/` (hreflang nl-BE / fr-BE, a language toggle). All text in message files
+   per locale; no text in components. English is not built further.
+4. **Page map** (empty copy slots allowed, filled in 1B): `/microcement/`, `/microcement-badkamer/`, `/stucco-veneziano/`,
+   `/schilderwerken/`, `/behang-plaatsen/`, `/wanddecoratie/`, `/contact/`, `/privacy/`; FR mirrors under `/fr/` (French
+   term for micro-cement: "béton ciré"). Town pages: structure only, none published.
+5. **Technical SEO:** unique title (≤60) and description (≤155) per page, one H1 per page, canonical on one host,
+   `sitemap.xml` + `robots.txt` (both obey the index switch), LocalBusiness + Service + FAQ JSON-LD from the config, WebP
+   images with alt text, custom 404, footer with KBO and VAT from the config.
+6. **Privacy page and cookie banner:** a real privacy page (contents from the config's legal entity; Florin reviews the
+   text); a cookie banner only if a tracker is added (none today → none).
+7. **Form check:** a test request reaches the existing `/api/lead` path; lead forwarding into CoralOS stays OFF.
+
+## Row SITE-SHAPE-1B · Dutch copy (after Florin's inputs, compilation §9)
+Write the Dutch home and service pages from compilation §5 (bio, service lines, audience, tone: warm, expert, concrete,
+no fluff), leading with micro-cement and stucco, scope and finish over "painting"; then the French mirror. Florin
+approves the text before it ships.
+
+## Later (not now)
+Gallery with real before/after photos; price-per-m² pages with Florin's real numbers; project pages per town; domain
+switch to coral-atelier.be (Florin + Central; the CoralOS lead link is registered by domain); remove noindex + Search
+Console (last step).
+
+## Open for Florin
+Name (Coral Atelier / Coral Construct); legal entity on the site; which design stays (modern dark / soft neu);
+compilation §9: contacts, years, photos, region and radius, minimum job.
