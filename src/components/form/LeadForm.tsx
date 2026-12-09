@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { BUSINESS } from "@/content/business";
+import { replyPromiseText } from "@/content/business";
 import { getMessages, type Messages } from "@/content/messages";
 import { visibleQuestions } from "@/lib/form/engine";
 import type { Question, Value } from "@/lib/form/types";
@@ -34,7 +34,7 @@ export function LeadForm() {
           ✓
         </div>
         <h3 className="lf-title">{m.doneTitle}</h3>
-        <p className="lf-lead">{BUSINESS.replyPromise || m.doneLead}</p>
+        <p className="lf-lead">{replyPromiseText(getMessages(locale).replyPromise) || m.doneLead}</p>
       </div>
     );
   }

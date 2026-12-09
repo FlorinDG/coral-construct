@@ -1,6 +1,6 @@
 "use client";
 
-import { BUSINESS, SWATCHES, emailHref, phoneHref } from "@/content/business";
+import { BUSINESS, SWATCHES, emailHref, phoneHref, replyPromiseText } from "@/content/business";
 import { getMessages, type Messages } from "@/content/messages";
 import type { Locale } from "@/content/routes";
 import { BeforeAfter } from "./BeforeAfter";
@@ -37,7 +37,7 @@ function Page({ locale, className }: { locale: Locale; className: string }) {
 
   const tel = phoneHref();
   const mail = emailHref();
-  const showHeroContact = Boolean((tel && BUSINESS.phone) || (mail && BUSINESS.email) || BUSINESS.replyPromise);
+  const showHeroContact = Boolean((tel && BUSINESS.phone) || (mail && BUSINESS.email) || replyPromiseText(m.replyPromise));
   const showYears = BUSINESS.years !== null;
 
   return (
@@ -91,9 +91,9 @@ function Page({ locale, className }: { locale: Locale; className: string }) {
                     {BUSINESS.email}
                   </a>
                 )}
-                {BUSINESS.replyPromise && (
+                {replyPromiseText(m.replyPromise) && (
                   <p className="hero-promise">
-                    <span className="dot" aria-hidden /> {BUSINESS.replyPromise}
+                    <span className="dot" aria-hidden /> {replyPromiseText(m.replyPromise)}
                   </p>
                 )}
               </div>

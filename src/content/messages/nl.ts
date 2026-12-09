@@ -34,6 +34,7 @@ export const nl: Messages = {
     minimumJob: "Minimumopdracht",
     yearsLabel: "Jaar ervaring",
   },
+  replyPromise: "Antwoord binnen {hours} uur · elke dag {open}–{close}",
   openStatus: {
     openUntil: "Nu open · tot {time}",
     closedOpens: "Gesloten · opent {when} {time}",

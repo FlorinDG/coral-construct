@@ -34,6 +34,7 @@ export const fr: Messages = {
     minimumJob: "Chantier minimum",
     yearsLabel: "Ans d'expérience",
   },
+  replyPromise: "Réponse sous {hours} h · tous les jours {open}–{close}",
   openStatus: {
     openUntil: "Ouvert · jusqu'à {time}",
     closedOpens: "Fermé · ouvre {when} à {time}",

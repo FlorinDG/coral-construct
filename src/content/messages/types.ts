@@ -59,6 +59,8 @@ export type Messages = {
     minimumJob: string;
     yearsLabel: string;
   };
+  /** {hours}, {open}, {close} — filled from BUSINESS.replyWithinHours and BUSINESS.openingHours. */
+  replyPromise: string;
   openStatus: {
     openUntil: string;
     closedOpens: string;

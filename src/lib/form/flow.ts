@@ -1,4 +1,4 @@
-import { BUSINESS } from "@/content/business";
+import { replyPromiseText } from "@/content/business";
 import { getMessages } from "@/content/messages";
 import type { Locale } from "@/content/routes";
 import type { Step } from "./types";
@@ -133,7 +133,7 @@ export function getFlow(locale: Locale = "nl"): Step[] {
     {
       id: "contact",
       title: s.contact.title,
-      ...(BUSINESS.replyPromise ? { lead: BUSINESS.replyPromise } : {}),
+      ...(replyPromiseText(getMessages(locale).replyPromise) ? { lead: replyPromiseText(getMessages(locale).replyPromise) } : {}),
       requireOneOf: { ids: ["phone", "email"], message: s.contact.requireOneOf },
       questions: [
         { id: "name", kind: "text", label: s.contact.nameLabel, required: true, autoComplete: "name", placeholder: s.contact.namePlaceholder },

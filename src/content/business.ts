@@ -27,7 +27,8 @@ export const BUSINESS = {
   phone: "+32 472 74 10 25",
   email: "info@coral-construct.be",
   /** International digits or full number for WhatsApp link — hidden until filled. */
-  whatsapp: "",
+  /** Florin 09/12/2026: the same mobile, "for now". */
+  whatsapp: "+32 472 74 10 25",
   address: {
     street: "",
     postalCode: "1785",
@@ -44,12 +45,13 @@ export const BUSINESS = {
   /** Human-readable opening hours — hidden until filled. */
   hours: "",
   /** Structured opening hours for live status + JSON-LD — null until filled. */
-  openingHours: null as OpeningHours | null,
+  /** Florin 09/12/2026: no fixed schedule; reachable 07:00–19:00 every day. */
+  openingHours: { timeZone: "Europe/Brussels", days: [1, 2, 3, 4, 5, 6, 7], open: "07:00", close: "19:00" } as OpeningHours | null,
   /** Years of experience — null until confirmed. */
   /** Florin 09/12/2026: "at least 25" — rendered as 25+. */
   years: 25 as number | null,
-  /** Reply time promise — hidden until confirmed. */
-  replyPromise: "",
+  /** Reply time promise in hours, within the opening hours (Florin 09/12/2026: 1 hour). Wording lives in the messages. */
+  replyWithinHours: 1 as number | null,
   /** Minimum job size — hidden until confirmed. */
   minimumJob: "",
   copyrightYear: 2026,
@@ -61,6 +63,16 @@ export const BUSINESS = {
    */
   indexable: false,
 } as const;
+
+/** The reply promise in the page's language, or "" when hours or the promise are not set. */
+export function replyPromiseText(template: string): string {
+  const h = BUSINESS.openingHours;
+  if (BUSINESS.replyWithinHours === null || !h) return "";
+  return template
+    .replace("{hours}", String(BUSINESS.replyWithinHours))
+    .replace("{open}", h.open)
+    .replace("{close}", h.close);
+}
 
 export function phoneHref(phone: string = BUSINESS.phone): string | null {
   const cleaned = phone.replace(/[^\d+]/g, "");
