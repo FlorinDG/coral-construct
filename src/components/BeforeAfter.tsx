@@ -3,11 +3,31 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 
+type BeforeAfterProps = {
+  before: string | null;
+  after: string | null;
+  beforeAlt: string;
+  afterAlt: string;
+  beforeTag: string;
+  afterTag: string;
+  compareAria: string;
+  caption: string;
+};
+
 /**
  * Drag (or arrow-key) comparison of a wall before and after. Without photos it
  * draws placeholder walls, so the layout is final before the images exist.
  */
-export function BeforeAfter({ before, after, caption }: { before: string | null; after: string | null; caption: string }) {
+export function BeforeAfter({
+  before,
+  after,
+  beforeAlt,
+  afterAlt,
+  beforeTag,
+  afterTag,
+  compareAria,
+  caption,
+}: BeforeAfterProps) {
   const [pos, setPos] = useState(50);
   const box = useRef<HTMLDivElement>(null);
 
@@ -30,10 +50,14 @@ export function BeforeAfter({ before, after, caption }: { before: string | null;
           if (e.currentTarget.hasPointerCapture(e.pointerId)) fromPointer(e.clientX);
         }}
       >
-        <div className="ba-layer ba-before">{before && <Image src={before} alt="" fill sizes="(max-width: 900px) 100vw, 60vw" />}</div>
-        <div className="ba-layer ba-after">{after && <Image src={after} alt="" fill sizes="(max-width: 900px) 100vw, 60vw" />}</div>
-        <span className="ba-tag ba-tag-before">^Before</span>
-        <span className="ba-tag ba-tag-after">^After</span>
+        <div className="ba-layer ba-before">
+          {before && <Image src={before} alt={beforeAlt} fill sizes="(max-width: 900px) 100vw, 60vw" />}
+        </div>
+        <div className="ba-layer ba-after">
+          {after && <Image src={after} alt={afterAlt} fill sizes="(max-width: 900px) 100vw, 60vw" />}
+        </div>
+        <span className="ba-tag ba-tag-before">{beforeTag}</span>
+        <span className="ba-tag ba-tag-after">{afterTag}</span>
         <span className="ba-handle" aria-hidden>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="m9 6-6 6 6 6M15 6l6 6-6 6" />
@@ -46,7 +70,7 @@ export function BeforeAfter({ before, after, caption }: { before: string | null;
           max={100}
           value={pos}
           onChange={(e) => setPos(Number(e.target.value))}
-          aria-label="^Compare before and after"
+          aria-label={compareAria}
         />
       </div>
       <figcaption>{caption}</figcaption>

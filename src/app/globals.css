@@ -920,19 +920,137 @@ body {
 .footer {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  gap: 8px 28px;
+  gap: 16px 28px;
   font-size: 0.85rem;
   padding-top: 24px;
 }
-/* the text recedes; the logo keeps its full colour */
-.footer > :not(.footer-mark) {
-  opacity: 0.6;
+.footer-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+.footer-brand > :not(.footer-mark) {
+  opacity: 0.65;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  opacity: 0.75;
+}
+.footer-links a:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .footer-mark {
   width: 40px;
   height: 40px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.svc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.svc-more {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--paper);
+}
+
+/* ── Subpages (services, contact, privacy, 404) ─────────────── */
+.subpage-main {
+  padding: calc(var(--topbar-h) + 48px) var(--gutter) 48px;
+}
+.subpage-sec {
+  max-width: 960px;
+  display: grid;
+  gap: 28px;
+}
+.subpage-title {
+  font-family: var(--font-head);
+  font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 0.2em 0 0;
+}
+.subpage-card,
+.subpage-cta {
+  display: grid;
+  gap: 14px;
+}
+.subpage-card h2,
+.subpage-cta h2 {
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  margin: 0;
+}
+.subpage-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+.subpage-faq {
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+.subpage-faq-item dt {
+  font-weight: 700;
+}
+.subpage-faq-item dd {
+  margin: 4px 0 0;
+  opacity: 0.85;
+}
+.privacy-meta {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.privacy-meta > div {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) 1fr;
+  gap: 8px 16px;
+}
+.privacy-meta dt {
+  opacity: 0.7;
+}
+.privacy-meta dd {
+  margin: 0;
+  font-weight: 600;
+}
+.subpage-footer-wrap {
+  padding: 0 var(--gutter) 64px;
+}
+@media (max-width: 640px) {
+  .privacy-meta > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .subpage-footer-wrap {
+    padding-bottom: 110px;
+  }
 }
 
 /* ── Mobile dock: call / whatsapp / quote ───────────────────── */

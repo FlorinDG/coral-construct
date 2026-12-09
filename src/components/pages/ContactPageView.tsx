@@ -1,0 +1,38 @@
+"use client";
+
+import { getMessages } from "@/content/messages";
+import type { Locale } from "@/content/routes";
+import { ContactCard } from "../ContactCard";
+import { SubpageShell } from "../SubpageShell";
+import { LeadForm } from "../form/LeadForm";
+import { LeadFormProvider } from "../form/LeadFormProvider";
+import { LeadSummary } from "../form/LeadSummary";
+
+export function ContactPageView({ locale, className = "" }: { locale: Locale; className?: string }) {
+  const m = getMessages(locale);
+
+  return (
+    <LeadFormProvider source={`contact-${locale}`} locale={locale}>
+      <SubpageShell locale={locale} pageKey="contact" className={className}>
+        <section className="subpage-sec">
+          <header className="sec-head">
+            <p className="eyebrow">{m.contactPage.eyebrow}</p>
+            <h1 className="subpage-title">{m.contactPage.h1}</h1>
+            <p className="sec-lead">{m.contactPage.lead}</p>
+          </header>
+
+          <ContactCard locale={locale} />
+
+          <div className="contact-grid">
+            <div className="card form-card">
+              <LeadForm />
+            </div>
+            <div className="summary-wrap">
+              <LeadSummary />
+            </div>
+          </div>
+        </section>
+      </SubpageShell>
+    </LeadFormProvider>
+  );
+}

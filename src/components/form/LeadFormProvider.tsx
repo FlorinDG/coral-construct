@@ -1,13 +1,16 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
-import { FLOW } from "@/lib/form/flow";
+import type { Locale } from "@/content/routes";
 import { autoAdvances, prune, validateAll, validateStep, visibleSteps } from "@/lib/form/engine";
+import { getFlow } from "@/lib/form/flow";
 import type { Answers, Errors, Step, Value } from "@/lib/form/types";
 
 type Status = "editing" | "sending" | "sent" | "error";
 
 type Ctx = {
+  locale: Locale;
+  flow: Step[];
   answers: Answers;
   errors: Errors;
   steps: Step[];
@@ -32,29 +35,38 @@ export function useLeadForm() {
   return ctx;
 }
 
-export function LeadFormProvider({ children, source }: { children: React.ReactNode; source: string }) {
+export function LeadFormProvider({
+  children,
+  source,
+  locale = "nl",
+}: {
+  children: React.ReactNode;
+  source: string;
+  locale?: Locale;
+}) {
+  const flow = useMemo(() => getFlow(locale), [locale]);
   const [answers, setAnswers] = useState<Answers>({});
   const [errors, setErrors] = useState<Errors>({});
-  const [cursor, setCursor] = useState(FLOW[0].id);
+  const [cursor, setCursor] = useState(flow[0].id);
   const [status, setStatus] = useState<Status>("editing");
 
-  const steps = useMemo(() => visibleSteps(FLOW, answers), [answers]);
+  const steps = useMemo(() => visibleSteps(flow, answers), [flow, answers]);
   const found = steps.findIndex((s) => s.id === cursor);
   const index = found === -1 ? 0 : found;
   const step = steps[index];
 
   const go = useCallback(
     (a: Answers, from: number, delta: number) => {
-      const list = visibleSteps(FLOW, a);
+      const list = visibleSteps(flow, a);
       const target = list[Math.max(0, Math.min(list.length - 1, from + delta))];
       setCursor(target.id);
       setErrors({});
     },
-    [],
+    [flow],
   );
 
   const submit = useCallback(async () => {
-    const all = validateAll(FLOW, answers);
+    const all = validateAll(flow, answers);
     if (Object.keys(all).length) {
       setErrors(all);
       return;
@@ -64,14 +76,14 @@ export function LeadFormProvider({ children, source }: { children: React.ReactNo
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ source, answers: prune(FLOW, answers) }),
+        body: JSON.stringify({ source, answers: prune(flow, answers) }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
     } catch {
       setStatus("error");
     }
-  }, [answers, source]);
+  }, [answers, flow, source]);
 
   const next = useCallback(() => {
     const e = validateStep(step, answers);
@@ -91,12 +103,11 @@ export function LeadFormProvider({ children, source }: { children: React.ReactNo
         delete rest[id];
         return rest;
       });
-      // One tap on a single-choice step moves on by itself.
       if (autoAdvances(step, a) && step.questions.some((q) => q.id === id) && v !== undefined) {
-        setTimeout(() => go(a, visibleSteps(FLOW, a).findIndex((s) => s.id === step.id), 1), 180);
+        setTimeout(() => go(a, visibleSteps(flow, a).findIndex((s) => s.id === step.id), 1), 180);
       }
     },
-    [answers, go, step],
+    [answers, flow, go, step],
   );
 
   const back = useCallback(() => go(answers, index, -1), [answers, go, index]);
@@ -106,22 +117,23 @@ export function LeadFormProvider({ children, source }: { children: React.ReactNo
       const a = { ...answers, project };
       setAnswers(a);
       setStatus("editing");
-      go(a, 0, 1);
-    },
-    [answers, go],
-  );
-
-  const goTo = useCallback(
-    (stepId: string) => {
-      const i = steps.findIndex((s) => s.id === stepId);
-      if (i === -1 || i > index || status === "sending") return;
-      setCursor(stepId);
       setErrors({});
-      setStatus("editing");
+      const list = visibleSteps(flow, a);
+      setCursor((list[1] ?? list[0]).id);
     },
-    [index, status, steps],
+    [answers, flow],
   );
 
-  const value: Ctx = { answers, errors, steps, step, index, status, set, next, back, submit, start, goTo };
-  return <LeadFormContext.Provider value={value}>{children}</LeadFormContext.Provider>;
+  const goTo = useCallback((stepId: string) => {
+    setCursor(stepId);
+    setErrors({});
+  }, []);
+
+  return (
+    <LeadFormContext.Provider
+      value={{ locale, flow, answers, errors, steps, step, index, status, set, next, back, submit, start, goTo }}
+    >
+      {children}
+    </LeadFormContext.Provider>
+  );
 }

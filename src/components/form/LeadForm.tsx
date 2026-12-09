@@ -1,16 +1,24 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { BUSINESS } from "@/content/business";
+import { getMessages, type Messages } from "@/content/messages";
 import { visibleQuestions } from "@/lib/form/engine";
 import type { Question, Value } from "@/lib/form/types";
 import { useLeadForm } from "./LeadFormProvider";
 
+function resolveError(code: string | undefined, errors: Messages["form"]["errors"]): string | undefined {
+  if (!code) return undefined;
+  if (code in errors) return errors[code as keyof typeof errors];
+  return code;
+}
+
 export function LeadForm() {
-  const { answers, errors, steps, step, index, status, set, next, back } = useLeadForm();
+  const { locale, answers, errors, steps, step, index, status, set, next, back } = useLeadForm();
+  const m = getMessages(locale).form;
   const head = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
 
-  // Move focus to the new step's title so keyboard / screen-reader users follow along.
   useEffect(() => {
     if (first.current) {
       first.current = false;
@@ -22,9 +30,11 @@ export function LeadForm() {
   if (status === "sent") {
     return (
       <div className="lf lf-done" role="status">
-        <div className="lf-done-mark" aria-hidden>✓</div>
-        <h3 className="lf-title">^Thank you — we&apos;ll be in touch</h3>
-        <p className="lf-lead">^Usually within one working day.</p>
+        <div className="lf-done-mark" aria-hidden>
+          ✓
+        </div>
+        <h3 className="lf-title">{m.doneTitle}</h3>
+        <p className="lf-lead">{BUSINESS.replyPromise || m.doneLead}</p>
       </div>
     );
   }
@@ -45,7 +55,7 @@ export function LeadForm() {
       <div
         className="lf-progress"
         role="progressbar"
-        aria-label="^Form progress"
+        aria-label={m.progressAria}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={progress}
@@ -64,7 +74,8 @@ export function LeadForm() {
             key={q.id}
             q={q}
             value={answers[q.id]}
-            error={errors[q.id]}
+            error={resolveError(errors[q.id], m.errors)}
+            optionalLabel={m.optional}
             onChange={(v) => set(q.id, v)}
             solo={qs.length === 1}
             optional={!q.required && !step.requireOneOf?.ids.includes(q.id)}
@@ -74,20 +85,20 @@ export function LeadForm() {
 
       {status === "error" && (
         <p className="lf-error lf-send-error" role="alert">
-          ^Sending failed — please try again or call us directly.
+          {m.sendError}
         </p>
       )}
 
       <div className="lf-nav">
         {index > 0 ? (
           <button type="button" className="lf-back" onClick={back}>
-            ← ^Back
+            ← {m.back}
           </button>
         ) : (
           <span />
         )}
         <button type="submit" className="lf-next" disabled={status === "sending"}>
-          {status === "sending" ? "^Sending…" : last ? "^Send my request" : "^Next"}
+          {status === "sending" ? m.sending : last ? m.send : m.next}
         </button>
       </div>
     </form>
@@ -98,6 +109,7 @@ function Field({
   q,
   value,
   error,
+  optionalLabel,
   onChange,
   solo,
   optional,
@@ -105,6 +117,7 @@ function Field({
   q: Question;
   value: Value | undefined;
   error?: string;
+  optionalLabel: string;
   onChange: (v: Value | undefined) => void;
   solo: boolean;
   optional: boolean;
@@ -124,7 +137,7 @@ function Field({
       <fieldset className="lf-field" aria-describedby={err}>
         <legend className={solo ? "sr-only" : "lf-label"}>
           {q.label}
-          {optional && !solo && <em> ^optional</em>}
+          {optional && !solo && <em> {optionalLabel}</em>}
         </legend>
         <div className={`lf-options${q.options.some((o) => o.hint) ? " lf-options-rich" : ""}`}>
           {q.options.map((o) => {
@@ -185,7 +198,7 @@ function Field({
     <div className="lf-field">
       <label className="lf-label" htmlFor={id}>
         {q.label}
-        {optional && <em> ^optional</em>}
+        {optional && <em> {optionalLabel}</em>}
       </label>
       {q.kind === "textarea" ? (
         <textarea className="lf-input" rows={3} {...common} />

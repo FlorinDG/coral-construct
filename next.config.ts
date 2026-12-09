@@ -1,12 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // The neumorphism direction is the live site at "/".
+  experimental: {
+    globalNotFound: true,
+  },
+  // The neumorphism direction is the live site at "/". /modern is retired.
   async redirects() {
-    return [{ source: "/neumorphism", destination: "/", permanent: false }];
+    return [
+      { source: "/neumorphism", destination: "/", permanent: false },
+      { source: "/modern", destination: "/", permanent: false },
+    ];
   },
   turbopack: {
     rules: {

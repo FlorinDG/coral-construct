@@ -36,18 +36,18 @@ export function visibleSteps(flow: Step[], a: Answers): Step[] {
 export function validateQuestion(q: Question, v: Value | undefined): string | null {
   const has = isAnswered(v);
   if (q.required && !has) {
-    return q.kind === "consent" ? "^Please agree to continue" : "^This one is required";
+    return q.kind === "consent" ? "requiredConsent" : "required";
   }
   if (!has) return null;
-  if (q.kind === "email" && !EMAIL.test(String(v).trim())) return "^That email looks off";
-  if (q.kind === "tel" && !PHONE.test(String(v).trim())) return "^That number looks off";
+  if (q.kind === "email" && !EMAIL.test(String(v).trim())) return "invalidEmail";
+  if (q.kind === "tel" && !PHONE.test(String(v).trim())) return "invalidPhone";
   if (q.kind === "multi" && q.min && Array.isArray(v) && v.length < q.min) {
-    return `^Pick at least ${q.min}`;
+    return "minChoices";
   }
   if ((q.kind === "choice" || q.kind === "multi") && v !== undefined) {
     const allowed = new Set(q.options.map((o) => o.value));
     const vals = Array.isArray(v) ? v : [v];
-    if (!vals.every((x) => typeof x === "string" && allowed.has(x))) return "^Unknown option";
+    if (!vals.every((x) => typeof x === "string" && allowed.has(x))) return "unknownOption";
   }
   return null;
 }

@@ -46,8 +46,8 @@ export function leadPayload(answers: Answers, source: string): LeadPayload {
   const details: Detail[] = rows
     .filter((r) => !CONTACT.has(r.questionId) && r.questionId !== "project")
     .map((r) => ({ key: r.questionId, label: r.label, value: r.value }));
-  if (answers.consent === true) details.push({ key: "consent", label: "^Agreed to be contacted", value: true });
-  details.push({ key: "form", label: "^Form", value: source });
+  if (answers.consent === true) details.push({ key: "consent", label: "Agreed to be contacted", value: true });
+  details.push({ key: "form", label: "Form", value: source });
 
   return {
     name: text(answers.name) ?? "",

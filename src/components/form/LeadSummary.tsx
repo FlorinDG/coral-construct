@@ -1,27 +1,24 @@
 "use client";
 
-import { FLOW } from "@/lib/form/flow";
+import { getMessages } from "@/content/messages";
 import { summarize } from "@/lib/form/engine";
 import { useLeadForm } from "./LeadFormProvider";
 
-/**
- * "Your request" — fills in as the visitor answers, so the progressive form
- * visibly builds something. Earlier answers are buttons back to their step.
- */
 export function LeadSummary() {
-  const { answers, steps, index, status, goTo } = useLeadForm();
-  const rows = summarize(FLOW, answers);
+  const { locale, flow, answers, steps, index, status, goTo } = useLeadForm();
+  const m = getMessages(locale).form;
+  const rows = summarize(flow, answers);
   const reachable = new Set(steps.slice(0, index + 1).map((s) => s.id));
   const progress = Math.round(((status === "sent" ? steps.length : index) / steps.length) * 100);
 
   return (
     <div className="card summary" aria-live="polite">
       <div className="summary-head">
-        <p className="summary-title">^Your request</p>
+        <p className="summary-title">{m.summaryTitle}</p>
         <span className="summary-pct">{progress}%</span>
       </div>
       {rows.length === 0 ? (
-        <p className="summary-empty">^Your answers appear here as you go.</p>
+        <p className="summary-empty">{m.summaryEmpty}</p>
       ) : (
         <dl className="summary-list">
           {rows.map((r) => {
@@ -31,7 +28,7 @@ export function LeadSummary() {
                 <dt>{r.label}</dt>
                 <dd>
                   {editable ? (
-                    <button type="button" onClick={() => goTo(r.stepId)} aria-label={`^Change: ${r.label}`}>
+                    <button type="button" onClick={() => goTo(r.stepId)} aria-label={`${m.summaryChangePrefix} ${r.label}`}>
                       {r.value}
                       <span aria-hidden className="summary-edit">
                         ✎

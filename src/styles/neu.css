@@ -58,7 +58,8 @@ body:has([data-variant="neu"]) {
 }
 [data-variant="neu"] .btn-ghost,
 [data-variant="neu"] .quick-option,
-[data-variant="neu"] .lf-option {
+[data-variant="neu"] .lf-option,
+[data-variant="neu"] .lang-switch {
   box-shadow: var(--out-sm);
   color: inherit;
 }
