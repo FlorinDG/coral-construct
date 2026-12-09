@@ -23,29 +23,31 @@ export const BUSINESS = {
   /** Brand name used everywhere (site, schema, footer). */
   name: "Coral Atelier",
   /** Legal entity name (e.g. BV / SRL) — hidden until confirmed. */
-  legalEntity: "",
-  phone: "",
-  email: "",
+  legalEntity: "Coral Construct",
+  phone: "+32 472 74 10 25",
+  email: "info@coral-construct.be",
   /** International digits or full number for WhatsApp link — hidden until filled. */
   whatsapp: "",
   address: {
     street: "",
-    postalCode: "",
-    city: "",
+    postalCode: "1785",
+    city: "Merchtem",
     country: "BE",
   } satisfies BusinessAddress,
   /** Region / radius description — hidden until filled. */
-  serviceArea: "",
+  /** Language-neutral: shown as-is on the NL and FR pages (Florin 09/12/2026: Merchtem and ±20 km around). */
+  serviceArea: "1785 Merchtem · ± 20 km",
   /** Belgian enterprise number (KBO / BCE) — hidden until filled. */
-  kbo: "",
+  kbo: "0802.494.559",
   /** Belgian VAT number (BTW / TVA) — hidden until filled. */
-  vat: "",
+  vat: "BE 0802.494.559",
   /** Human-readable opening hours — hidden until filled. */
   hours: "",
   /** Structured opening hours for live status + JSON-LD — null until filled. */
   openingHours: null as OpeningHours | null,
   /** Years of experience — null until confirmed. */
-  years: null as number | null,
+  /** Florin 09/12/2026: "at least 25" — rendered as 25+. */
+  years: 25 as number | null,
   /** Reply time promise — hidden until confirmed. */
   replyPromise: "",
   /** Minimum job size — hidden until confirmed. */

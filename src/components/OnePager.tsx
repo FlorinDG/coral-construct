@@ -132,7 +132,7 @@ function Page({ locale, className }: { locale: Locale; className: string }) {
             {showYears && (
               <ul className="hero-stats">
                 <li data-r style={d(6)}>
-                  <strong>{BUSINESS.years}</strong>
+                  <strong>{BUSINESS.years}+</strong>
                   <span>{m.contactLabels.yearsLabel}</span>
                 </li>
               </ul>
