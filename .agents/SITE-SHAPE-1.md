@@ -38,10 +38,32 @@ Write the Dutch home and service pages from compilation §5 (bio, service lines,
 no fluff), leading with micro-cement and stucco, scope and finish over "painting"; then the French mirror. Florin
 approves the text before it ships.
 
+## Row SITE-SEO-1 · Local SEO before indexing (Florin 09/12/2026: "seo before we index")
+noindex stays ON (`indexable: false`); this row prepares everything so that flipping that one switch is the only step left.
+1. **Address:** `siteUrl` → `https://www.coral-atelier.be` (the apex 308-redirects to www; canonical = the host that serves).
+   Every canonical, hreflang, sitemap URL, OG URL and JSON-LD `url`/`@id` derives from it — census: no other hardcoded host.
+2. **Per page metadata NL + FR:** unique `<title>` (service + "Merchtem / regio" + brand, ≤ 60 chars) and description
+   (≤ 155 chars) per page in the messages; `alternates.canonical` + `alternates.languages` (nl-BE, fr-BE, x-default → nl)
+   on every page pair; `<html lang>` correct per language.
+3. **Structured data:** LocalBusiness → `HomeAndConstructionBusiness` with `@id`, `areaServed` as a GeoCircle around
+   Merchtem (20 km, Florin's data) instead of text only, `priceRange` / `aggregateRating` / reviews NOT added (no invented
+   facts). `Service` per service page, `BreadcrumbList` per sub page, `FAQPage` only where the FAQ is visible on the page.
+4. **Sitemap + robots:** sitemap lists every page in both languages with hreflang alternates and `lastModified` from the
+   build — but while `indexable` is false it stays empty and robots says Disallow (as today). One test proves both states.
+5. **Open Graph / share:** `opengraph-image` per language (brand name + service, generated with next/og, no stock photo),
+   `twitter:card summary_large_image`, a proper favicon / apple-touch icon set and `manifest`.
+6. **Speed (Core Web Vitals):** fonts through next/font only with `display: swap`; no layout shift from Lenis or hero; every
+   image through next/image with sizes; check the build output for the largest JS per route and name what to trim.
+   Add `@vercel/speed-insights` (Vercel Pro has it) — no other tracking, no cookies (privacy page unchanged).
+7. **Contact consistency (NAP):** name, phone, email, area identical in footer, contact page, JSON-LD and the messages —
+   one source (`business.ts`); test.
+8. **Report** `.agents/reports/SITE-SEO-1.md` with, at the end, **Florin's steps for go-live** (not done by the Coder):
+   Google Business Profile (service-area, no street), Search Console + Bing for www.coral-atelier.be with the sitemap,
+   then `indexable: true`.
+
 ## Later (not now)
 Gallery with real before/after photos; price-per-m² pages with Florin's real numbers; project pages per town; domain
-switch to coral-atelier.be (Florin + Central; the CoralOS lead link is registered by domain); remove noindex + Search
-Console (last step).
+remove noindex + Search Console (last step, after SITE-SEO-1). The domain is live since 09/12/2026 (www.coral-atelier.be).
 
 ## Florin's decisions (09/12/2026)
 - **Design: soft neumorphism stays.** The dark `/modern` page is retired: its route redirects to `/` (nothing deleted
