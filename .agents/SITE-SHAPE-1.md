@@ -98,7 +98,7 @@ remove noindex + Search Console (last step, after SITE-SEO-1). The domain is liv
 
 ## Florin's data (09/12/2026) — in `src/content/business.ts` (Central, 9792e42)
 - Legal entity **Coral Construct**; brand on the site **Coral Atelier**.
-- Phone +32 472 74 10 25 · info@coral-construct.be · KBO 0802.494.559 · VAT BE 0802.494.559.
+- Phone +32 472 74 10 25 · info@coral-atelier.be · KBO 0802.494.559 · VAT BE 0802.494.559. (email switched to info@coral-atelier.be, Florin 10/12/2026)
 - Based in 1785 Merchtem, works about 20 km around (service-area business; no street shown).
 - Experience: at least 25 years (shown as 25+).
 - Jobs: **small to medium** wanted; big ones welcome but optional → no minimum-job filter; the copy speaks to

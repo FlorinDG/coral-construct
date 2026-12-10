@@ -25,7 +25,7 @@ export const BUSINESS = {
   /** Legal entity name (e.g. BV / SRL) — hidden until confirmed. */
   legalEntity: "Coral Construct",
   phone: "+32 472 74 10 25",
-  email: "info@coral-construct.be",
+  email: "info@coral-atelier.be",
   /** International digits or full number for WhatsApp link — hidden until filled. */
   /** Florin 09/12/2026: the same mobile, "for now". */
   whatsapp: "+32 472 74 10 25",

@@ -46,6 +46,6 @@ Indexing switch: `BUSINESS.indexable` remains `false` (`noindex, nofollow`, `Dis
 
 ## Florin's steps for go-live (not done by Coder)
 
-1. **Google Business Profile:** create/verify the **Coral Atelier** profile as a **service-area business** (1785 Merchtem ± 20 km, no street address shown), using `+32 472 74 10 25`, `info@coral-construct.be`, and `https://www.coral-atelier.be`.
+1. **Google Business Profile:** create/verify the **Coral Atelier** profile as a **service-area business** (1785 Merchtem ± 20 km, no street address shown), using `+32 472 74 10 25`, `info@coral-atelier.be`, and `https://www.coral-atelier.be`.
 2. **Search Console & Bing Webmaster Tools:** verify `https://www.coral-atelier.be` and submit `https://www.coral-atelier.be/sitemap.xml` once ready.
 3. **Flip the switch:** set `indexable: true` in `src/content/business.ts` and deploy.
